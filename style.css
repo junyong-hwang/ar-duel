@@ -1,0 +1,49 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #111; color: #fff; font-family: system-ui, sans-serif; touch-action: none; }
+video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+button, input { font: inherit; border: 0; border-radius: 12px; padding: 14px 20px; }
+button { background: #e8432e; color: #fff; font-weight: 700; }
+button.sub { background: #444; }
+
+.panel { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; background: rgba(0,0,0,.72); text-align: center; z-index: 10; }
+#menu, #waiting { display: flex; flex-direction: column; gap: 12px; width: min(320px, 100%); }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; text-align: center; font-size: 20px; -webkit-user-select: text; user-select: text; }
+#roomCode { font-size: 64px; font-weight: 800; letter-spacing: 8px; }
+.hint { font-size: 13px; color: #bbb; word-break: keep-all; }
+#status { min-height: 1.4em; color: #ffd24a; word-break: keep-all; }
+
+.top { position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 12px; right: 12px; display: flex; gap: 10px; align-items: center; }
+.bar { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; text-shadow: 0 1px 3px #000; white-space: nowrap; }
+.bar b { flex: 1; height: 12px; background: rgba(0,0,0,.55); border-radius: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; background: #4cd964; transition: width .2s; }
+.bar.foe i { background: #ff453a; }
+#quit { margin-left: auto; padding: 6px 10px; font-size: 12px; background: rgba(0,0,0,.55); }
+
+#crosshair, #marker { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+#crosshair { width: 46px; height: 46px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 4px #000; }
+#crosshair::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #ff3b30; }
+#marker { font-size: 56px; color: #ff3b30; opacity: 0; text-shadow: 0 0 6px #000; }
+#marker.on { animation: fade .5s; }
+#toast { position: fixed; left: 0; right: 0; top: calc(50% + 40px); text-align: center; font-size: 22px; font-weight: 800; text-shadow: 0 2px 5px #000; pointer-events: none; }
+
+.bottom { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 20px); display: flex; align-items: flex-end; justify-content: space-between; }
+#fire, #reload { width: 96px; height: 96px; border-radius: 50%; touch-action: none; }
+#fire { font-size: 22px; border: 4px solid #fff; }
+#reload { background: rgba(0,0,0,.6); border: 3px solid #fff; }
+#reload.urge { animation: urge .6s infinite alternate; }
+.ammo { text-align: center; font-weight: 800; text-shadow: 0 1px 3px #000; padding-bottom: 8px; }
+#bullets { display: flex; gap: 5px; justify-content: center; margin-bottom: 6px; }
+#bullets i { width: 10px; height: 26px; border-radius: 5px 5px 1px 1px; background: #ffc83d; box-shadow: 0 0 3px #000; }
+#bullets i.spent { background: rgba(255,255,255,.22); }
+
+#muzzle, #blood { position: fixed; inset: 0; pointer-events: none; opacity: 0; }
+#muzzle { background: radial-gradient(circle at 50% 80%, rgba(255,220,120,.9), transparent 55%); }
+#blood { background: radial-gradient(circle, transparent 30%, rgba(220,0,0,.85)); }
+#muzzle.on { animation: fade .15s; }
+#blood.on { animation: fade .6s; }
+
+@keyframes fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes urge { from { background: rgba(0,0,0,.6); } to { background: #d98e00; } }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>AR 권총 결투</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video id="video" playsinline muted autoplay></video>
+
+  <div id="hud" hidden>
+    <div class="top">
+      <div id="me" class="bar"><span>나</span><b><i id="myHp"></i></b></div>
+      <div id="foe" class="bar foe"><span>상대</span><b><i id="foeHp"></i></b></div>
+      <button id="quit">나가기</button>
+    </div>
+    <div id="crosshair"></div>
+    <div id="marker">✕</div>
+    <div id="toast"></div>
+    <div class="bottom">
+      <button id="reload">재장전</button>
+      <div class="ammo"><div id="bullets"></div><div id="ammoText"></div></div>
+      <button id="fire">발사</button>
+    </div>
+    <div id="muzzle"></div>
+    <div id="blood"></div>
+  </div>
+
+  <div id="lobby" class="panel">
+    <h1>AR 권총 결투</h1>
+    <div id="menu">
+      <button id="host">방 만들기</button>
+      <div class="row">
+        <input id="code" inputmode="numeric" maxlength="4" placeholder="방 번호">
+        <button id="join">들어가기</button>
+      </div>
+      <button id="practice" class="sub">혼자 연습하기</button>
+      <p class="hint">도로나 계단 근처, 모르는 사람 앞에서는 하지 마세요.</p>
+    </div>
+    <div id="waiting" hidden>
+      <p>상대에게 이 번호를 알려주세요</p>
+      <div id="roomCode"></div>
+      <button id="cancel" class="sub">취소</button>
+    </div>
+    <p id="status"></p>
+  </div>
+
+  <div id="result" class="panel" hidden>
+    <h1 id="resultTitle"></h1>
+    <button id="again">다시 하기</button>
+    <button id="exit" class="sub">나가기</button>
+    <p id="resultNote"></p>
+  </div>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
