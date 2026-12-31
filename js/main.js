@@ -2,7 +2,7 @@ import { FilesetResolver, PoseLandmarker } from '../vendor/vision_bundle.mjs';
 import { RULES, Pistol, applyHit, newTally, score } from './rules.js';
 import { bestHit } from './hit.js';
 import { sfx, unlockAudio } from './sound.js';
-import { hostRoom, joinRoom } from './net.js';
+import { hostRoom, joinRoom } from './net.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const video = $('video');
