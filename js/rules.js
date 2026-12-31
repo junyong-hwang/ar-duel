@@ -43,3 +43,12 @@ export class Pistol {
 export function applyHit(hp, part, rules = RULES) {
   return Math.max(0, hp - (rules.damage[part] ?? 0));
 }
+
+// 부위별 명중 수와 합산 점수 (점수 = 부위별 피해량)
+export function newTally() {
+  return { head: 0, body: 0, limb: 0 };
+}
+
+export function score(tally, rules = RULES) {
+  return Object.entries(tally).reduce((sum, [part, n]) => sum + n * rules.damage[part], 0);
+}

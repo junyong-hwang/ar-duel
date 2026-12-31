@@ -1,5 +1,5 @@
 import { FilesetResolver, PoseLandmarker } from '../vendor/vision_bundle.mjs';
-import { RULES, Pistol, applyHit } from './rules.js';
+import { RULES, Pistol, applyHit, newTally, score } from './rules.js';
 import { bestHit } from './hit.js';
 import { sfx, unlockAudio } from './sound.js';
 import { hostRoom, joinRoom } from './net.js';
@@ -17,6 +17,10 @@ let foeHp = RULES.maxHp;
 let reloadTimer = 0;
 let wantRematch = false;
 let foeWantsRematch = false;
+let myTally = newTally();
+let foeTally = newTally();
+
+const PARTS = [['head', '머리'], ['body', '몸통'], ['limb', '팔다리']];
 
 const PART_NAME = { head: '헤드샷!', body: '몸통 명중', limb: '팔다리 명중' };
 
@@ -67,6 +71,9 @@ function startMatch() {
   clearTimeout(reloadTimer);
   pistol.reset();
   myHp = foeHp = RULES.maxHp;
+  myTally = newTally();
+  foeTally = newTally();
+  $('gun').classList.remove('fire', 'reload');
   wantRematch = foeWantsRematch = false;
   playing = true;
   $('lobby').hidden = true;
@@ -74,6 +81,7 @@ function startMatch() {
   $('hud').hidden = false;
   $('foe').hidden = practice;
   $('me').hidden = practice;
+  $('foeScore').hidden = practice;
   render();
 }
 
@@ -89,8 +97,10 @@ function fire() {
   sfx.shot();
   navigator.vibrate?.(40);
   flash('muzzle');
+  flash('gun', 'fire');
   const part = aimedPart();
   if (part) {
+    myTally[part] += 1;
     sfx.hit();
     flash('marker');
     toast(PART_NAME[part]);
@@ -104,6 +114,7 @@ function fire() {
 function reload() {
   if (!playing || !pistol.reload(performance.now())) return;
   sfx.reload();
+  flash('gun', 'reload');
   render();
   reloadTimer = setTimeout(() => { pistol.finishReload(); render(); }, RULES.reloadMs);
 }
@@ -112,6 +123,7 @@ function reload() {
 function onMessage(msg) {
   if (msg.type === 'hit' && playing) {
     myHp = applyHit(myHp, msg.part);
+    if (msg.part in foeTally) foeTally[msg.part] += 1;
     sfx.hurt();
     navigator.vibrate?.([120, 60, 120]);
     flash('blood');
@@ -134,6 +146,7 @@ function finish(won) {
   (won ? sfx.win : sfx.lose)();
   $('resultTitle').textContent = won ? '승리!' : '패배';
   $('resultNote').textContent = '';
+  renderSummary();
   $('result').hidden = false;
 }
 
@@ -159,6 +172,18 @@ function render() {
   $('reload').classList.toggle('urge', pistol.ammo === 0 && !reloading);
   $('myHp').style.width = `${(myHp / RULES.maxHp) * 100}%`;
   $('foeHp').style.width = `${(foeHp / RULES.maxHp) * 100}%`;
+  $('gun').classList.toggle('empty', pistol.ammo === 0 && !reloading);
+  for (const [part] of PARTS) $(`n-${part}`).textContent = `${myTally[part]}발`;
+  $('total').textContent = `${score(myTally)}점`;
+  $('foeTotal').textContent = `${score(foeTally)}점`;
+}
+
+// 게임이 끝나면 두 사람의 기록을 나란히 보여준다.
+function renderSummary() {
+  const rows = PARTS.map(([part, name]) => [name, `${myTally[part]}발`, `${foeTally[part]}발`]);
+  rows.push(['합계', `${score(myTally)}점`, `${score(foeTally)}점`]);
+  $('summary').innerHTML = [['', '나', '상대'], ...rows]
+    .map((row) => `<tr>${row.map((v) => `<td>${v}</td>`).join('')}</tr>`).join('');
 }
 
 function setStatus(text) { $('status').textContent = text; }
@@ -170,11 +195,11 @@ function toast(text) {
   toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 900);
 }
 
-function flash(id) {
+function flash(id, name = 'on') {
   const el = $(id);
-  el.classList.remove('on');
-  void el.offsetWidth; // 애니메이션 다시 시작
-  el.classList.add('on');
+  el.classList.remove(name);
+  void el.getBoundingClientRect(); // 애니메이션 다시 시작
+  el.classList.add(name);
 }
 
 // ---------- 메뉴 ----------

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Pistol, applyHit, RULES } from '../js/rules.js';
+import { Pistol, applyHit, newTally, score, RULES } from '../js/rules.js';
 import { hitPart } from '../js/hit.js';
 
 test('6발을 쏘면 재장전 전에는 못 쏜다', () => {
@@ -39,4 +39,11 @@ test('부위 판정', () => {
   assert.equal(at(.5, .45), 'body');
   assert.equal(at(.75, .52), 'limb');
   assert.equal(at(.05, .05), null);
+});
+
+test('합산 점수', () => {
+  const tally = newTally();
+  assert.equal(score(tally), 0);
+  tally.head = 1; tally.body = 2; tally.limb = 3;
+  assert.equal(score(tally), 145);
 });

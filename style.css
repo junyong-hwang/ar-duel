@@ -47,3 +47,27 @@ button.sub { background: #444; }
 
 @keyframes fade { from { opacity: 1; } to { opacity: 0; } }
 @keyframes urge { from { background: rgba(0,0,0,.6); } to { background: #d98e00; } }
+
+/* 점수판 */
+#score { position: fixed; left: 12px; top: calc(env(safe-area-inset-top) + 48px); min-width: 108px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.5); font-size: 14px; pointer-events: none; }
+#score div { display: flex; justify-content: space-between; gap: 14px; line-height: 1.7; }
+#score .total { border-top: 1px solid rgba(255,255,255,.35); margin-top: 3px; color: #ffd24a; font-size: 17px; font-weight: 800; }
+#foeScore { color: #ff9b93; font-size: 12px; }
+#summary { border-collapse: collapse; font-size: 17px; }
+#summary td { padding: 4px 16px; }
+#summary tr:last-child td { border-top: 1px solid #888; color: #ffd24a; font-weight: 800; }
+
+/* 손에 든 권총 */
+#gun { position: fixed; bottom: 0; left: 50%; width: min(58vw, 260px, 30vh); transform: translateX(-38%); overflow: visible; pointer-events: none; }
+#gun .flash { fill: #ffd34d; stroke: #ff7a1a; stroke-width: 5; opacity: 0; }
+#gun.fire .kick { animation: kick .22s ease-out; }
+#gun.fire .slide { animation: slide .16s ease-out; }
+#gun.fire .flash { animation: fade .12s; }
+#gun.empty .slide { transform: translate(5px, 20px); }
+#gun.reload .kick { animation: dip 1.5s ease-in-out; }
+@keyframes kick { 30% { transform: translate(8px, 26px) rotate(3deg); } }
+@keyframes slide { 40% { transform: translate(7px, 28px); } }
+@keyframes dip { 20%, 75% { transform: translate(16px, 90px) rotate(14deg); } }
+
+/* 총이 가운데 아래를 쓰므로 탄약 표시는 발사 버튼 위에 둔다 */
+.ammo { position: fixed; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 126px); }
